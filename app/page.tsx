@@ -1,17 +1,37 @@
-// ?? NEXT.JS: This file is the page rendered at route "/" (localhost:3000).
-// Next.js knows this is a page because:
-//   1. It lives inside the app/ folder
-//   2. The file is named page.tsx
-// If you created app/about/page.tsx it would serve localhost:3000/about
+// ?? NEXT.JS: This is still the page at route "/"
+// ?? REACT: We import our reusable components - just like importing in Vue
+// The path is relative to this file.
+import Header from "./components/Header";
+import UserCard from "./components/UserCard";
+import Footer from "./components/Footer";
 
-// ?? REACT: This is a React Component - a plain JavaScript function
-// that returns JSX (the HTML-like syntax below).
-// Component names MUST start with a capital letter.
 export default function Home() {
   return (
-    <main>
-      <h1>Hello, React & Next.js!</h1>
-      <p>I am the Home page, living at route: /</p>
-    </main>
+    // ?? REACT: JSX must have ONE root element.
+    // We use <> (called a Fragment) when we do not want an extra <div> in the DOM.
+    // Equivalent to <template> in Vue.
+    <>
+      {/* ?? REACT: Using our Header component.
+          We pass props exactly like HTML attributes.
+          This is equivalent to <Header :title="..." :subtitle="..." /> in Vue */}
+      <Header
+        title="Welcome to my App"
+        subtitle="Learning React and Next.js"
+      />
+
+      <main style={{ padding: "20px" }}>
+        <h2>Our Users</h2>
+
+        {/* ?? REACT: Each UserCard receives different prop values.
+            This is what makes components REUSABLE - same component, different data */}
+        <div style={{ display: "flex", gap: "10px" }}>
+          <UserCard name="Alice" age={30} role="Developer" />
+          <UserCard name="Bob" age={17} role="Intern" />
+          <UserCard name="Carol" age={25} role="Designer" />
+        </div>
+      </main>
+
+      <Footer />
+    </>
   );
 }
